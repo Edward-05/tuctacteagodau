@@ -2,101 +2,179 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#cfe8f6">
 <title>Túc Tắc Tea Gò Dầu · Trang quản lý</title>
 <link rel="icon" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
 <style>
-  :root{--green:#0b5c4d;--green2:#0f7461;--mint:#a3d4ab;--ink:#17312b;--muted:#5d726c;--bg:#f3f7f4;--line:#dce8e1}
+  :root{
+    --blue:#bfe3f5;        /* xanh baby blue */
+    --blue-2:#9fd3ee;
+    --blue-ink:#2f6f92;
+    --brown:#d9bfa0;       /* nâu Highland nhạt */
+    --brown-2:#b88a62;
+    --brown-ink:#5a3b26;
+    --cream:#fbf7f2;
+    --ink:#3b2a1f;
+    --muted:#7a6656;
+    --line:rgba(90,59,38,.12);
+    --radius:22px;
+  }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:"Be Vietnam Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;min-height:100vh;display:flex;flex-direction:column}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:"Be Vietnam Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    color:var(--ink);line-height:1.55;min-height:100vh;display:flex;flex-direction:column;
+    background:linear-gradient(180deg,#eaf6fc 0%,var(--cream) 45%,#f6ede3 100%);
+  }
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:980px;margin:0 auto;padding:0 22px;width:100%}
-  header{background:var(--green);color:#fff;padding-bottom:84px}
-  .top{display:flex;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px}
-  .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px}
-  .brand img{width:42px;height:42px;border-radius:10px}
-  .clock{font-variant-numeric:tabular-nums;color:var(--mint);font-weight:600;font-size:14px;text-align:right}
-  .hero{padding-top:36px}
-  .hero h1{font-size:clamp(28px,5vw,42px);line-height:1.15;font-weight:800}
-  .hero p{color:#cfe7dc;margin-top:8px;font-size:16px}
-  .bar{width:90px;height:6px;background:var(--mint);border-radius:3px;margin-top:18px}
-  main{margin-top:-60px;flex:1}
-  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-  .card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(11,92,77,.08);transition:transform .15s,box-shadow .15s}
-  .card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(11,92,77,.14)}
-  .ic{width:56px;height:56px;border-radius:16px;background:#e4f2ea;display:grid;place-items:center;font-size:28px;margin-bottom:16px}
-  .card h2{font-size:22px;margin-bottom:6px}
-  .card p{color:var(--muted);font-size:15px;margin-bottom:16px}
-  .card ul{list-style:none;color:var(--ink);font-size:14px;margin-bottom:22px;display:grid;gap:6px}
-  .card li::before{content:"✓";color:var(--green2);font-weight:800;margin-right:8px}
-  .go{margin-top:auto;display:flex;justify-content:space-between;align-items:center;background:var(--green);color:#fff;font-weight:700;padding:13px 18px;border-radius:12px}
-  .go span{font-size:13px;font-weight:500;color:var(--mint)}
-  .note{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:22px 0 40px;font-size:14px;color:var(--muted)}
-  .note b{color:var(--ink)}
-  footer{border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var(--muted)}
-  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
-  footer a.fs{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink)}
-  footer img{width:22px;height:22px}
-  @media (max-width:720px){.grid{grid-template-columns:1fr}}
+  .wrap{width:100%;max-width:960px;margin:0 auto;padding:0 20px}
+
+  /* ===== Hero ===== */
+  header{
+    position:relative;overflow:hidden;
+    background:linear-gradient(135deg,var(--blue) 0%,#dcebf1 48%,var(--brown) 100%);
+    padding:20px 0 96px;
+  }
+  header::before,header::after{content:"";position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;pointer-events:none}
+  header::before{width:340px;height:340px;background:radial-gradient(circle,#ffffff 0%,transparent 70%);top:-140px;left:-80px}
+  header::after{width:420px;height:420px;background:radial-gradient(circle,#c79b74 0%,transparent 70%);bottom:-260px;right:-120px;opacity:.35}
+  .top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:var(--brown-ink)}
+  .brand img{width:40px;height:40px;border-radius:12px;box-shadow:0 4px 12px rgba(90,59,38,.18)}
+  .clock{
+    font-variant-numeric:tabular-nums;font-size:13px;font-weight:600;color:var(--brown-ink);
+    background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(6px);
+    padding:6px 12px;border-radius:999px;white-space:nowrap
+  }
+  .hero{position:relative;z-index:1;text-align:center;padding-top:44px}
+  .chip{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;
+    color:var(--blue-ink);background:rgba(255,255,255,.65);padding:5px 12px;border-radius:999px}
+  .hero h1{font-size:clamp(30px,6vw,46px);line-height:1.15;font-weight:800;color:var(--brown-ink);margin-top:14px}
+  .hero p{color:#6b5444;margin-top:10px;font-size:clamp(14px,2.4vw,16px)}
+
+  /* ===== Cards ===== */
+  main{position:relative;z-index:2;margin-top:-64px;flex:1}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+  .card{
+    background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;display:flex;flex-direction:column;
+    box-shadow:0 14px 34px rgba(90,59,38,.10);transition:transform .15s,box-shadow .15s
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 20px 40px rgba(90,59,38,.16)}
+  .card-head{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+  .ic{width:52px;height:52px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:26px}
+  .card.blue .ic{background:linear-gradient(135deg,#e3f3fb,var(--blue))}
+  .card.brown .ic{background:linear-gradient(135deg,#f5ebdf,var(--brown))}
+  .card h2{font-size:21px;line-height:1.2;color:var(--brown-ink)}
+  .card .sub{font-size:13px;color:var(--muted)}
+  .card p.desc{color:var(--muted);font-size:15px;margin-bottom:14px}
+  .card ul{list-style:none;font-size:14px;display:grid;gap:8px;margin-bottom:22px}
+  .card li{display:flex;gap:8px;align-items:flex-start}
+  .card li::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;
+    background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.2 4L19 7' fill='none' stroke='%232f6f92' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+  .card.brown li::before{background-color:#efe2d2;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.2 4L19 7' fill='none' stroke='%235a3b26' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+  .go{
+    margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;
+    border-radius:14px;font-weight:700;font-size:15px;color:#fff;
+    background:linear-gradient(135deg,#5aa6cf 0%,#a8774f 100%);text-shadow:0 1px 2px rgba(0,0,0,.15);
+    box-shadow:0 8px 18px rgba(184,138,98,.28)
+  }
+  .card.brown .go{background:linear-gradient(135deg,#a8774f 0%,#5aa6cf 100%)}
+  .domain{display:block;text-align:center;font-size:12px;color:var(--muted);margin-top:8px;word-break:break-all}
+
+  .note{
+    display:flex;gap:12px;align-items:flex-start;margin:20px 0 36px;padding:16px 18px;border-radius:18px;
+    background:linear-gradient(135deg,rgba(191,227,245,.55),rgba(217,191,160,.45));border:1px solid var(--line);
+    font-size:14px;color:#5e4a3c
+  }
+  .note b{color:var(--brown-ink)}
+  .note .i{flex:none;font-size:18px;line-height:1.3}
+
+  footer{border-top:1px solid var(--line);padding:18px 0 calc(18px + env(safe-area-inset-bottom));font-size:13px;color:var(--muted)}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  footer a{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--brown-ink)}
+  footer img{width:20px;height:20px}
+
+  /* ===== Mobile ===== */
+  @media (max-width:720px){
+    header{padding:16px 0 84px}
+    .brand span{font-size:16px}
+    .brand img{width:36px;height:36px}
+    .clock{font-size:12px;padding:5px 10px}
+    .clock .d{display:none}
+    .hero{padding-top:30px}
+    main{margin-top:-56px}
+    .grid{grid-template-columns:1fr;gap:16px}
+    .card{padding:22px 20px}
+    footer .wrap{flex-direction:column;text-align:center}
+  }
 </style>
 </head>
 <body>
 <header>
   <div class="wrap top">
-    <div class="brand"><img src="logo.png" alt="Túc Tắc Tea">Túc Tắc Tea</div>
-    <div class="clock"><div id="date"></div><div id="time"></div></div>
+    <div class="brand"><img src="logo.png" alt="Túc Tắc Tea"><span>Túc Tắc Tea</span></div>
+    <div class="clock"><span class="d" id="date"></span> <span id="time"></span></div>
   </div>
   <div class="wrap hero">
+    <span class="chip">Trang quản lý cửa hàng</span>
     <h1>Túc Tắc Tea Gò Dầu</h1>
-    <p>61 Gò Dầu, Tân Phú, TP. HCM · Trang quản lý cửa hàng</p>
-    <div class="bar"></div>
+    <p>61 Gò Dầu, Tân Phú, TP. HCM</p>
   </div>
 </header>
 
 <main class="wrap">
   <div class="grid">
-    <a class="card" href="https://chamcongtuctactea.feastack.com" target="_blank" rel="noopener">
-      <div class="ic">🕒</div>
-      <h2>Chấm công</h2>
-      <p>Theo dõi giờ vào ra, ca làm và bảng lương nhân viên.</p>
+    <a class="card blue" href="https://chamcongtuctactea.feastack.com" target="_blank" rel="noopener">
+      <div class="card-head">
+        <div class="ic">🕒</div>
+        <div><h2>Chấm công</h2><div class="sub">Nhân sự và bảng lương</div></div>
+      </div>
+      <p class="desc">Theo dõi giờ vào ra, ca làm và lương của nhân viên.</p>
       <ul>
         <li>Bảng công theo ngày và tháng</li>
-        <li>Xếp ca, duyệt yêu cầu nghỉ và đổi ca</li>
+        <li>Xếp ca, duyệt nghỉ và đổi ca</li>
         <li>Thưởng, phạt, chốt lương, xuất Excel</li>
       </ul>
-      <div class="go">Mở chấm công <span>chamcongtuctactea.feastack.com →</span></div>
+      <span class="go">Mở chấm công →</span>
+      <span class="domain">chamcongtuctactea.feastack.com</span>
     </a>
-    <a class="card" href="https://khohangtuctactea.feastack.com" target="_blank" rel="noopener">
-      <div class="ic">📦</div>
-      <h2>Kho hàng</h2>
-      <p>Gửi và duyệt phiếu kho ngoài bán hàng, theo dõi tồn kho.</p>
+    <a class="card brown" href="https://khohangtuctactea.feastack.com" target="_blank" rel="noopener">
+      <div class="card-head">
+        <div class="ic">📦</div>
+        <div><h2>Kho hàng</h2><div class="sub">Phiếu kho và tồn kho</div></div>
+      </div>
+      <p class="desc">Gửi và duyệt phiếu kho, theo dõi hàng tồn của quán.</p>
       <ul>
         <li>Phiếu nhập hàng, kiểm kê, hư hỏng</li>
         <li>Hủy đơn POS, chủ và quản lý duyệt</li>
         <li>Danh mục hàng, nhật ký, xuất Excel</li>
       </ul>
-      <div class="go">Mở kho hàng <span>khohangtuctactea.feastack.com →</span></div>
+      <span class="go">Mở kho hàng →</span>
+      <span class="domain">khohangtuctactea.feastack.com</span>
     </a>
   </div>
 
   <div class="note">
-    <b>Lưu ý cho nhân viên:</b> chấm công chỉ thực hiện được khi điện thoại đang nối Wi‑Fi của quán. Chủ quán xem bảng công từ xa qua nút Chấm công ở trên.
+    <span class="i">📶</span>
+    <div><b>Lưu ý cho nhân viên:</b> chỉ chấm công được khi điện thoại đang nối Wi‑Fi của quán. Chủ quán xem bảng công từ xa qua ô Chấm công.</div>
   </div>
 </main>
 
 <footer>
   <div class="wrap">
     <span>© <span id="yr"></span> Túc Tắc Tea Gò Dầu</span>
-    <a class="fs" href="https://feastack.com" target="_blank" rel="noopener"><img src="feastack.svg" alt="" onerror="this.remove()">Phần mềm bởi Feastack</a>
+    <a href="https://feastack.com" target="_blank" rel="noopener"><img src="feastack.svg" alt="">Phần mềm bởi Feastack</a>
   </div>
 </footer>
 
 <script>
   const tick = () => {
     const d = new Date();
-    document.getElementById("date").textContent = d.toLocaleDateString("vi-VN",{weekday:"long",day:"2-digit",month:"2-digit",year:"numeric"});
+    document.getElementById("date").textContent = d.toLocaleDateString("vi-VN",{weekday:"short",day:"2-digit",month:"2-digit"}) + " ·";
     document.getElementById("time").textContent = d.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"});
   };
   tick(); setInterval(tick, 15000);
