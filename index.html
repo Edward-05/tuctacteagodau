@@ -36,7 +36,9 @@
   header{
     position:relative;overflow:hidden;
     background:linear-gradient(135deg,var(--blue) 0%,#dcebf1 48%,var(--brown) 100%);
-    padding:20px 0 96px;
+    padding:20px 0 64px;
+    border-radius:0 0 32px 32px;
+    box-shadow:0 10px 30px rgba(90,59,38,.06);
   }
   header::before,header::after{content:"";position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;pointer-events:none}
   header::before{width:340px;height:340px;background:radial-gradient(circle,#ffffff 0%,transparent 70%);top:-140px;left:-80px}
@@ -55,8 +57,8 @@
   .hero p{color:#6b5444;margin-top:10px;font-size:clamp(14px,2.4vw,16px)}
 
   /* ===== Cards ===== */
-  main{position:relative;z-index:2;margin-top:-64px;flex:1}
-  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+  main.wrap{position:relative;z-index:2;margin-top:40px;flex:1}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}
   .card{
     background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:var(--radius);
     padding:26px;display:flex;flex-direction:column;
@@ -85,7 +87,7 @@
   .domain{display:block;text-align:center;font-size:12px;color:var(--muted);margin-top:8px;word-break:break-all}
 
   .note{
-    display:flex;gap:12px;align-items:flex-start;margin:20px 0 36px;padding:16px 18px;border-radius:18px;
+    display:flex;gap:12px;align-items:flex-start;margin:24px 0 40px;padding:16px 18px;border-radius:18px;
     background:linear-gradient(135deg,rgba(191,227,245,.55),rgba(217,191,160,.45));border:1px solid var(--line);
     font-size:14px;color:#5e4a3c
   }
@@ -99,13 +101,14 @@
 
   /* ===== Mobile ===== */
   @media (max-width:720px){
-    header{padding:16px 0 84px}
+    header{padding:16px 0 44px;border-radius:0 0 24px 24px}
     .brand span{font-size:16px}
     .clock{font-size:12px;padding:5px 10px}
     .clock .d{display:none}
     .hero{padding-top:30px}
-    main{margin-top:-56px}
+    main.wrap{margin-top:24px}
     .grid{grid-template-columns:1fr;gap:16px}
+    .note{margin:16px 0 28px}
     .card{padding:22px 20px}
     footer .wrap{flex-direction:column;text-align:center}
   }
