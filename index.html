@@ -6,8 +6,9 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#cfe8f6">
 <title>Túc Tắc Tea Gò Dầu · Trang quản lý</title>
-<link rel="icon" href="logo.png">
-<link rel="apple-touch-icon" href="logo.png">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
   :root{
     --blue:#bfe3f5;        /* xanh baby blue */
@@ -44,7 +45,8 @@
   header::before{width:340px;height:340px;background:radial-gradient(circle,#ffffff 0%,transparent 70%);top:-140px;left:-80px}
   header::after{width:420px;height:420px;background:radial-gradient(circle,#c79b74 0%,transparent 70%);bottom:-260px;right:-120px;opacity:.35}
   .top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px}
-  .brand{display:flex;align-items:center;font-weight:800;font-size:18px;letter-spacing:.2px;color:var(--brown-ink)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:.2px;color:var(--brown-ink)}
+  .brand img{width:34px;height:34px;flex:none;filter:drop-shadow(0 3px 8px rgba(185,28,28,.25))}
   .clock{
     font-variant-numeric:tabular-nums;font-size:13px;font-weight:600;color:var(--brown-ink);
     background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(6px);
@@ -117,7 +119,7 @@
 <body>
 <header>
   <div class="wrap top">
-    <div class="brand"><span>Túc Tắc Tea Gò Dầu</span></div>
+    <div class="brand"><img src="icons/icon.svg" alt="Feastack"><span>Túc Tắc Tea Gò Dầu</span></div>
     <div class="clock"><span class="d" id="date"></span> <span id="time"></span></div>
   </div>
   <div class="wrap hero">
@@ -168,7 +170,7 @@
 <footer>
   <div class="wrap">
     <span>© <span id="yr"></span> Túc Tắc Tea Gò Dầu</span>
-    <a href="https://feastack.com" target="_blank" rel="noopener"><img src="feastack.svg" alt="">Phần mềm bởi Feastack</a>
+    <a href="https://feastack.com" target="_blank" rel="noopener"><img src="icons/icon.svg" alt="">Phần mềm bởi Feastack</a>
   </div>
 </footer>
 
